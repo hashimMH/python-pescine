@@ -24,7 +24,10 @@ starting/
 ├── ex02/find_ft_type.py    (+ tester.py, not graded)
 ├── ex03/NULL_not_found.py  (+ tester.py, not graded)
 ├── ex04/whatis.py
-└── ex05/building.py
+├── ex05/building.py
+└── ex06/
+    ├── ft_filter.py
+    └── filterstring.py
 ```
 
 ---
@@ -231,6 +234,48 @@ python3 -m flake8 ex05/building.py
 
 ---
 
+## ex06 — Recoding `filter` (`ft_filter.py`, `filterstring.py`)
+
+**Goal (Part 1).** Implement **`ft_filter(function, iterable)`** that behaves like
+the built-in **`filter`**: same semantics as `filter.__doc__`, same docstring
+(via `ft_filter.__doc__ = filter.__doc__`), and **no calls** to **`filter(...)`**.
+The implementation must use **list comprehensions** (here: build the filtered
+sequence with `[... for ... in ... if ...]`, then wrap with **`iter(...)`** so
+callers get an **iterator**, like `filter`).
+
+| Case | Behaviour |
+|------|-----------|
+| `function is None` | Yield items from `iterable` that are **truthy**. |
+| `function` callable | Yield items `x` for which **`function(x)`** is truthy. |
+
+**Goal (Part 2).** **`filterstring.py`** is a small CLI program that imports
+`ft_filter`, takes **exactly two** arguments after the script name — an
+**integer `N`** and a **string** — splits the string on **spaces** (`" "`),
+and prints the list of words whose length is **strictly greater than `N`**.
+It must use a **lambda**, **`ft_filter`**, and at least one **list
+comprehension**.
+
+| Invocation | Result |
+|------------|--------|
+| `python3 filterstring.py 3 "Hello my Friend"` | `['Hello', 'Friend']` |
+| Wrong number of args, or `N` not an integer | `AssertionError: the arguments are bad` |
+
+**Run:**
+
+```bash
+cd ex06
+python3 -c "from ft_filter import ft_filter; print(list(ft_filter(lambda x: x % 2 == 0, range(5))))"
+python3 filterstring.py 3 "Hello my Friend"
+```
+
+**Lint:**
+
+```bash
+python3 -m flake8 ex06/ft_filter.py ex06/filterstring.py
+```
+
+---
+
 ## Cheat-sheet: testing everything at once
 
 ```bash
@@ -241,8 +286,9 @@ python3 ex01/format_ft_time.py | cat -e
 ( cd ex03 && python3 tester.py | cat -e )
 python3 ex04/whatis.py 14
 python3 ex05/building.py "Hello World!"
+python3 ex06/filterstring.py 3 "Hello my Friend"
 
 # Lint everything (only ex05 is required to be flake8-clean per the rules,
 # but it's good practice to run it on all files)
-python3 -m flake8 ex00 ex01 ex02 ex03 ex04 ex05
+python3 -m flake8 ex00 ex01 ex02 ex03 ex04 ex05 ex06
 ```
